@@ -1,6 +1,10 @@
 #include<iostream>
 #include<sstream>
 #include<bits/stdc++.h>
+#include<unistd.h>
+#include<sys/types.h>
+#include <sys/wait.h>
+
 
 int main()
 {
@@ -13,9 +17,10 @@ int main()
     {
 
         std:: cout<<"vsh> ";
-        if(!std::getline(std::cin ,command))
+        if(!std::getline(std::cin ,command) || command=="exit")
         break;
 
+        argu.clear();
         std::istringstream stream(command);
 
         std::string token;
@@ -25,14 +30,39 @@ int main()
 
         }
         
-        std::cout<<"You entered : "<<"\n";
+        std::cout<<"You entered : "<<command <<"\n";
 
-        for(auto x: argu)
+
+        // for(auto x: argu)
+        // {
+        //     std::cout<<x<<"\n";
+        // }
+
+        std::vector<char*> args;
+
+        for(auto& x:argu)
+            args.push_back(x.data());
+
+            args.push_back(nullptr);
+
+
+        pid_t  pid = fork();
+
+        if(pid <0)
         {
-            std::cout<<x<<"\n";
+            perror("fork faild");
+        }else if(pid ==0)
+        {
+            execvp(argu[0].c_str(),args.data());
+
+            perror("execvp faild \n");
+            _exit(1);
+        }else{
+            int status;
+            waitpid(pid ,&status,0);
         }
 
-        argu.clear();
+
 
     }
     std::cout<<"GoodBye \n";
