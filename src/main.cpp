@@ -5,10 +5,10 @@ int main()
     std::string command="";
 
     std::cout<<"Welcome to vsh \n";
-    while(command != "exit")
+    while(std::getline(std::cin ,command))
     {
         std:: cout<<"vsh> ";
-        std::getline(std::cin ,command);
+        
         std::cout<<"You entered : "<<command<<"\n";
 
     }
