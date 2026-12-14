@@ -8,7 +8,7 @@ int main()
     while(command != "exit")
     {
         std:: cout<<"vsh> ";
-      command =   std::cin.getLine();
+        std::getLine(cin ,command);
         std::cout<<"You entered : "<<command<<"\n";
 
     }
