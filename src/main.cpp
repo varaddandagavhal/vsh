@@ -4,6 +4,7 @@
 #include<unistd.h>
 #include<sys/types.h>
 #include <sys/wait.h>
+#include <cstdlib>
 
 
 int main()
@@ -32,21 +33,7 @@ int main()
         
         std::cout<<"You entered : "<<command <<"\n";
 
-        if(command == "pwd")
-        {
-            std::vector<char> path(1024);
-          
-            
-            if(getcwd(path, path.size())== nullptr)
-            {
-                std::cout<<"incorrect path \n";
-                continue;
-            }
-            
-            std::cout<<path.data();
-            std::cout<<"\n";
-            continue;
-        }
+        
 
 
       
@@ -56,6 +43,34 @@ int main()
             args.push_back(x.data());
 
             args.push_back(nullptr);
+
+        if(command == "pwd")
+        {
+            std::vector<char> path(1024);
+          
+            
+            if(getcwd(path.data(), path.size())== nullptr)
+            {
+                std::cout<<"incorrect path \n";
+                continue;
+            }
+            
+            std::cout<<path.data();
+            std::cout<<"\n";
+            continue;
+        }else if(argu[0] == "cd")
+        {
+            if(command =="cd")
+            {
+                char* home = getenv("HOME");
+                chdir(home);
+                continue;
+            }
+            chdir(argu[1].c_str());
+            continue;
+
+        }
+
 
 
         pid_t  pid = fork();
