@@ -69,7 +69,26 @@ int main()
             chdir(argu[1].c_str());
             continue;
 
+        }else if(command =="help")
+        {
+            std::string helpp = "VSH - Varad Shell \n"
+                                "Built-in commands: \n"
+                                "\t cd [directory]    Change current directory\n"
+                                " \t pwd              Print working directory\n"
+                                " \t help             Display available commands\n"
+                                "\t exit              Exit VSH \n"
+                                "External Commands :\n"
+                                "\tOther executable programs available through PATH \n";
+
+            std::cout<<helpp;
+
+
+
+
+
+            continue;
         }
+        
 
 
 
