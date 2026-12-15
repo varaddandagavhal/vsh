@@ -32,6 +32,22 @@ int main()
         
         std::cout<<"You entered : "<<command <<"\n";
 
+        if(command == "pwd")
+        {
+            std::vector<char> path(1024);
+          
+            
+            if(getcwd(path, path.size())== nullptr)
+            {
+                std::cout<<"incorrect path \n";
+                continue;
+            }
+            
+            std::cout<<path.data();
+            std::cout<<"\n";
+            continue;
+        }
+
 
       
         std::vector<char*> args;
