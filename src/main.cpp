@@ -33,11 +33,7 @@ int main()
         std::cout<<"You entered : "<<command <<"\n";
 
 
-        // for(auto x: argu)
-        // {
-        //     std::cout<<x<<"\n";
-        // }
-
+      
         std::vector<char*> args;
 
         for(auto& x:argu)
@@ -56,7 +52,7 @@ int main()
             execvp(argu[0].c_str(),args.data());
 
             perror("execvp faild \n");
-            _exit(1);
+            _exit(127);
         }else{
             int status;
             waitpid(pid ,&status,0);
